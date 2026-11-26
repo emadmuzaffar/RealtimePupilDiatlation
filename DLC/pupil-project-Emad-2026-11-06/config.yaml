@@ -32,6 +32,8 @@ video_sets:
     crop: 0, 512, 0, 512
   /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/Numbered.mp4:
     crop: 0, 640, 0, 480
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/LabFootage_first4min.mp4:
+    crop: 0, 1232, 0, 1216
 bodyparts:
 - Top
 - TopRight
