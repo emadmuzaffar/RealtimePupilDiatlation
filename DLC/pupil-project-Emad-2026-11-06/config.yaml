@@ -1,0 +1,109 @@
+# Config schema version. Do not edit manually.
+config_version: 0
+# Project definitions (do not edit)
+Task: pupil-project
+scorer: Emad
+date: Nov6
+multianimalproject: false
+identity:
+
+# Project path (change when moving around)
+project_path: /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06
+pose_config_path:
+
+# Default DeepLabCut engine to use for shuffle creation (either pytorch or tensorflow)
+engine: pytorch
+
+# Annotation data set configuration (and individual video cropping parameters)
+video_sets:
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/2p.mp4:
+    crop: 0, 446, 0, 334
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFY00B.mp4:
+    crop: 0, 512, 0, 512
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFY00R.mp4:
+    crop: 0, 512, 0, 512
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFY0B0.mp4:
+    crop: 0, 512, 0, 512
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFY0R0.mp4:
+    crop: 0, 512, 0, 512
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFY2.mp4:
+    crop: 0, 640, 0, 480
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFYB00.mp4:
+    crop: 0, 512, 0, 512
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/Numbered.mp4:
+    crop: 0, 640, 0, 480
+bodyparts:
+- Top
+- TopRight
+- Right
+- Bottom
+- BottomRight
+- BottomLeft
+- Left
+individuals:
+- individual_1
+uniquebodyparts: []
+multianimalbodyparts: []
+
+# Fraction of video to start/stop when extracting frames for labeling/refinement
+start: 0.0
+stop: 1.0
+numframes2pick: 20 #Set to total amount of frames in the video
+
+# Plotting configuration
+skeleton:
+- - Top
+  - TopRight
+- - Top
+  - TopLeft
+- - TopRight
+  - Right
+- - Right
+  - Bottom
+- - Bottom
+  - BottomRight
+- - BottomRight
+  - BottomLeft
+- - BottomLeft
+  - Left
+- - Left
+  - TopLeft
+skeleton_color: black
+pcutoff: 0.6
+dotsize: 12
+alphavalue: 0.7
+colormap: rainbow
+
+# Training,Evaluation and Analysis configuration
+TrainingFraction: #Check if there is a DLC default, physcic land see doc , worst case use own external script
+- 0.95 #k-5 fold cross validation - 70% training 10% validation 20% testing dataset
+# make sure not see twice - data leakage
+iteration: 50 # figure out from literature
+default_net_type: resnet_34 # rerun on 50 afterwords
+default_augmenter: # look into syntax, flips and other transforms and rotation 25-30 deg and maybe noise
+default_track_method:
+snapshotindex: -1
+detector_snapshotindex: -1
+batch_size: 8 # figure out from literature - memory limits
+detector_batch_size: 1  # figure out from literature
+
+# Cropping Parameters (for analysis and outlier frame detection)
+cropping: false
+# if cropping is true for analysis, then set the values here:
+x1: 0
+x2: 640
+y1: 277
+y2: 624
+
+# Refinement configuration (parameters from annotation dataset configuration also relevant in this stage)
+corner2move2:
+- 50
+- 50
+move2corner: true
+
+# Conversion tables to fine-tune SuperAnimal weights
+SuperAnimalConversionTables:
+
+# These are very old parameters that are no longer used They are simply ignored.
+resnet:
+croppedtraining:

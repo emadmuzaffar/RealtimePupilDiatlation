@@ -1,0 +1,12 @@
+# Dataset directories at any depth (for example RawDataset or training-datasets).
+*[Dd][Aa][Tt][Aa][Ss][Ee][Tt]*/
+
+# Source media and DeepLabCut annotations at any depth.
+[Mm][Ee][Dd][Ii][Aa]/
+[Tt][Ee][Ss][Tt][Mm][Ee][Dd][Ii][Aa]/
+labeled-data/
+videos/
+
+# DeepLabCut trained models and training artifacts at any depth.
+dlc-models/
+dlc-models-*/
