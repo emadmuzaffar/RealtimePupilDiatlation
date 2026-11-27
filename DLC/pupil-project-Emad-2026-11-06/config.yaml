@@ -38,10 +38,11 @@ bodyparts:
 - Top
 - TopRight
 - Right
-- Bottom
 - BottomRight
+- Bottom
 - BottomLeft
 - Left
+- TopLeft
 individuals:
 - individual_1
 uniquebodyparts: []
