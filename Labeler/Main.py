@@ -1,4 +1,3 @@
-
 from dlclive import DLCLive
 import cv2
 from pathlib import Path
@@ -7,18 +6,17 @@ import tensorflow as tf
 import pandas as pd
 import yaml
 
+modelPath = "./models/PupilLabeler-EmadM-2026-11-28/exported-models/DLC_PupilLabeler_resnet_50_iteration-0_shuffle-1"
+configPath = "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/Labeler/models/PupilLabeler-EmadM-2026-11-28/config.yaml"
+
 class Model:
-    def __init__(self, configPath):
-        self.model = DLCLive(
-            "./models/PupilLabeler-EmadM-2026-11-28/"
-            "exported-models/DLC_PupilLabeler_resnet_50_iteration-0_shuffle-1"
-        )
-        self.initialized = False
+    def __init__(self, modelPath, configPath):
+        self.model = DLCLive(modelPath)
         self.configPath = configPath
+        self.initialized = False
 
-
-    def labelDir(self, path: str):
-        path = Path(path)
+    def labelDir(self, pathstr: str):
+        path = Path(pathstr)
         labels = []
         paths = []
 
@@ -31,7 +29,7 @@ class Model:
         self._package(
             labels=labels,
             paths=paths,
-            output=path,
+            output=pathstr,
             predictionOutput="./predictions"
         )
 
@@ -87,13 +85,13 @@ class Model:
             columns=columns
         )
 
-        df.to_csv(output / f"CollectedData_{scorer}.csv")
-
-        df.to_hdf(
-            output / f"CollectedData_{scorer}.h5",
-            key="df_with_missing",
-            mode="w"
-        )
+        # df.to_csv(output / f"CollectedData_{scorer}.csv")
+        #
+        # df.to_hdf(
+        #     output / f"CollectedData_{scorer}.h5",
+        #     key="df_with_missing",
+        #     mode="w"
+        # )
 
         predictionColumns = pd.MultiIndex.from_product(
             [[scorer], bodyparts, ["x", "y", "likelihood"]],
