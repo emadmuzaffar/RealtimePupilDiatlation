@@ -1,19 +1,37 @@
-# import deeplabcut
-#
+import deeplabcut
+
+
+
 # deeplabcut.export_model(
-#     cfg_path="/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/Labeler",
+#     cfg_path="./models/PupilLabeler-EmadM-2026-11-28/config.yaml",
 #     TFGPUinference=False,
 #     make_tar=False
 # )
 
-import deeplabcut
 
-config_path = deeplabcut.create_pretrained_project(
-    project="PupilLabeler",
-    experimenter="EmadM",
-    videos=[],
-    model="mouse_pupil_vclose",
-    working_directory="./models",
-    analyzevideo=False,
-    engine=deeplabcut.Engine.TF
+# config_path = deeplabcut.create_pretrained_project(
+#     project="PupilLabeler",
+#     experimenter="EmadM",
+#     videos=["/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/TestProject/PupilDetector-Emad "
+#             "Muzaffar-2026-10-16/videos/output.mp4"],
+#     model="mouse_pupil_vclose",
+#     working_directory="./models",
+#     analyzevideo=False,
+#     engine=deeplabcut.Engine.TF
+# )
+
+from dlclive import DLCLive
+import cv2
+
+model = DLCLive(
+    "./models/PupilLabeler-EmadM-2026-11-28/"
+    "exported-models/DLC_PupilLabeler_resnet_50_iteration-0_shuffle-1"
 )
+
+image = cv2.imread("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFYB00/img000.png")
+image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+prediction = model.init_inference(image)
+
+print(prediction)
+print(prediction.shape)
