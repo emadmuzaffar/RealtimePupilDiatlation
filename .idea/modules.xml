@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/RealtimePupilDiatlation.iml" filepath="$PROJECT_DIR$/.idea/RealtimePupilDiatlation.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/labeler.iml" filepath="$PROJECT_DIR$/.idea/labeler.iml" />
     </modules>
   </component>
 </project>

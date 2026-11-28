@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module external.system.id="pyproject.toml" type="PYTHON_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$/Labeler">
+      <sourceFolder url="file://$MODULE_DIR$/Labeler/src" />
+      <excludeFolder url="file://$MODULE_DIR$/Labeler/.venv" />
+      <excludeFolder url="file://$MODULE_DIR$/Labeler/.venv311" />
+    </content>
+    <orderEntry type="jdk" jdkName="~/PycharmProjects/RealtimePupilDiatlation/Labeler/.venv311" jdkType="Python SDK" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>
