@@ -1,8 +1,9 @@
 
-import deeplabcut
+# import deeplabcut #fixme
 from dlclive import DLCLive
 import cv2
 from pathlib import Path
+import numpy as np
 
 class Model:
     def __init__(self):
@@ -17,27 +18,35 @@ class Model:
 
         for file in dir.iterdir():
             if file.is_file() and file.suffix == ".jpg":
-                label = self.label(path=str(file))
+                label = self._label(path=str(file))
                 labels.append(label)
 
         return labels
 
-    def label(self, path: str):
+    def _label(self, path: str):
         image = cv2.imread(path)
         image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
         prediction = self.model.init_inference(image)
+        # todo verify here and then if pass return else like delete and move on
         return prediction
+
+    def _verify(self, image, prediction):
+        #chat
+        points = prediction[:, :2].astype(np.float32)
+        ellipse = cv2.fitEllipse(points)
+
+        cv2.ellipse(image, ellipse, (0, 255, 0), 1)
+        cv2.imwrite("ellipse.png", image) #fixme
+        #end chat
+
 
 class Packager:
     def __init__(self):
         pass
 
-class Verifier:
-    def __init__(self):
-        pass
 
 class Main:
     def __init__(self):
+
         self.model = Model()
-        self.verifier = Verifier()
         self.packager = Packager()
