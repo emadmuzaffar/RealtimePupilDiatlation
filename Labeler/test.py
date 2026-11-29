@@ -20,18 +20,22 @@ import deeplabcut
 #     engine=deeplabcut.Engine.TF
 # )
 
-from dlclive import DLCLive
-import cv2
+# from dlclive import DLCLive
+# import cv2
+#
+# model = DLCLive(
+#     "./models/PupilLabeler-EmadM-2026-11-28/"
+#     "exported-models/DLC_PupilLabeler_resnet_50_iteration-0_shuffle-1"
+# )
+#
+# image = cv2.imread("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFYB00/img000.png")
+# image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+#
+# prediction = model.init_inference(image)
+#
+# print(prediction)
+# print(prediction.shape)
 
-model = DLCLive(
-    "./models/PupilLabeler-EmadM-2026-11-28/"
-    "exported-models/DLC_PupilLabeler_resnet_50_iteration-0_shuffle-1"
-)
+import pandas as pd
+import matplotlib.pyplot as plt
 
-image = cv2.imread("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFYB00/img000.png")
-image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
-prediction = model.init_inference(image)
-
-print(prediction)
-print(prediction.shape)
