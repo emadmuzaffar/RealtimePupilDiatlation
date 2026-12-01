@@ -34,6 +34,22 @@ video_sets:
     crop: 0, 640, 0, 480
   /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/LabFootage_first4min.mp4:
     crop: 0, 1232, 0, 1216
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYBLINKS.mp4:
+    crop: 0, 128, 0, 128
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYCDKL_00R_88_ko.mp4:
+    crop: 0, 128, 0, 128
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYCDKL_0B0_90_wt.mp4:
+    crop: 0, 128, 0, 128
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYCDKL_B00_81_ko.mp4:
+    crop: 0, 128, 0, 128
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYCDKL_R00_78_ko.mp4:
+    crop: 0, 128, 0, 128
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYDOPPI.mp4:
+    crop: 0, 128, 0, 128
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYKO.mp4:
+    crop: 0, 128, 0, 128
+  /Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/videos/HFAYTANTI.mp4:
+    crop: 0, 128, 0, 128
 bodyparts:
 - Top
 - TopRight

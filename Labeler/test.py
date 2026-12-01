@@ -35,7 +35,3 @@ import deeplabcut
 #
 # print(prediction)
 # print(prediction.shape)
-
-import pandas as pd
-import matplotlib.pyplot as plt
-
