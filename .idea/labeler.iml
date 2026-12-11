@@ -2,7 +2,7 @@
 <module external.system.id="pyproject.toml" type="PYTHON_MODULE" version="4">
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/Labeler">
-      <sourceFolder url="file://$MODULE_DIR$/Labeler/src" />
+      <sourceFolder url="file://$MODULE_DIR$/Labeler/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/Labeler/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/Labeler/.venv311" />
     </content>

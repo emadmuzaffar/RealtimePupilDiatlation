@@ -6,14 +6,17 @@ import tensorflow as tf
 import pandas as pd
 import yaml
 
-modelPath = "./models/PupilLabeler-EmadM-2026-11-28/exported-models/DLC_PupilLabeler_resnet_50_iteration-0_shuffle-1"
-configPath = "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/Labeler/models/PupilLabeler-EmadM-2026-11-28/config.yaml"
+modelPath = ("./models/PupilLabeler-EmadM-2026-11-28/exported-models/"
+             "DLC_PupilLabeler_resnet_50_iteration-0_shuffle-1")
+configPath = ("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/"
+              "Labeler/models/PupilLabeler-EmadM-2026-11-28/config.yaml")
 
 class Model:
     def __init__(self, modelPath, configPath):
         self.model = DLCLive(modelPath)
-        self.configPath = configPath
+        self.configPath: str = configPath
         self.initialized = False
+        self.warns: list [Path] = []
 
     def labelDir(self, pathstr: str):
         path = Path(pathstr)
@@ -51,13 +54,8 @@ class Model:
 
         return prediction
 
-    # @staticmethod
-    # def _verify(self, image, prediction):
-    #     points = prediction[:, :2].astype(np.float32)
-    #     ellipse = cv2.fitEllipse(points)
-    #
-    #     cv2.ellipse(image, ellipse, (0, 255, 0), 1)
-    #     cv2.imwrite("ellipse.png", image) #fixme
+    def _verify(self, path: str):
+        pass
 
     def _package(self, labels, paths, output: str, predictionOutput: str):
         with open(self.configPath, "r") as file:
@@ -85,13 +83,14 @@ class Model:
             columns=columns
         )
 
-        # df.to_csv(output / f"CollectedData_{scorer}.csv")
-        #
-        # df.to_hdf(
-        #     output / f"CollectedData_{scorer}.h5",
-        #     key="df_with_missing",
-        #     mode="w"
-        # )
+        # chat code
+        df.to_csv(output / f"CollectedData_{scorer}.csv")
+
+        df.to_hdf(
+            output / f"CollectedData_{scorer}.h5",
+            key="df_with_missing",
+            mode="w"
+        )
 
         predictionColumns = pd.MultiIndex.from_product(
             [[scorer], bodyparts, ["x", "y", "likelihood"]],
@@ -107,3 +106,8 @@ class Model:
         predictionDf.to_csv(predictionOutput / "predictions.csv")
 
         return df, predictionDf
+
+model = Model(modelPath, configPath)
+
+model.labelDir(pathstr="/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/"
+                       "DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2")

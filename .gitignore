@@ -10,6 +10,7 @@ videos/
 # DeepLabCut trained models and training artifacts at any depth.
 dlc-models/
 dlc-models-*/
+exported-models/
 
 # Local mouse reference image.
 mouse.jpg

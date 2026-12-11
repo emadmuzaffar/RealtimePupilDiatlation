@@ -35,3 +35,39 @@ import deeplabcut
 #
 # print(prediction)
 # print(prediction.shape)
+
+# import pandas as pd
+#
+# df = pd.read_csv(
+#     "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.csv",
+#     header=[0, 1, 2],
+#     index_col=[0, 1, 2]
+# )
+#
+# print(df.columns)
+# print(df.index)
+
+# import pandas as pd
+# from pathlib import Path
+#
+# df = pd.read_csv("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.csv", header=[0, 1, 2], index_col=0)
+#
+# df.index = pd.MultiIndex.from_tuples(
+#     [Path(path).parts[-3:] for path in df.index]
+# )
+#
+# df.to_csv("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM2.csv")
+
+import pandas as pd
+
+df = pd.read_csv(
+    "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.csv",
+    header=[0, 1, 2],
+    index_col=[0, 1, 2]
+)
+
+df.to_hdf(
+    "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.h5",
+    key="df_with_missing",
+    mode="w"
+)
