@@ -1,3 +1,5 @@
+import time
+
 from dlclive import DLCLive
 import cv2
 from pathlib import Path
@@ -103,11 +105,10 @@ class Model:
             columns=predictionColumns
         )
 
-        predictionDf.to_csv(predictionOutput / "predictions.csv")
+        predictionDf.to_csv(predictionOutput / str(output.name + "predictions.csv"))
 
         return df, predictionDf
 
 model = Model(modelPath, configPath)
 
-model.labelDir(pathstr="/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/"
-                       "DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2")
+model.labelDir(pathstr="/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFAYCDKL_0B0_90_wt")

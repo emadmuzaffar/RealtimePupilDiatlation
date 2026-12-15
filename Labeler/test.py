@@ -58,16 +58,22 @@ import deeplabcut
 #
 # df.to_csv("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM2.csv")
 
-import pandas as pd
+# import pandas as pd
+#
+# df = pd.read_csv(
+#     "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.csv",
+#     header=[0, 1, 2],
+#     index_col=[0, 1, 2]
+# )
+#
+# df.to_hdf(
+#     "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.h5",
+#     key="df_with_missing",
+#     mode="w"
+# )
 
-df = pd.read_csv(
-    "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.csv",
-    header=[0, 1, 2],
-    index_col=[0, 1, 2]
-)
+from pathlib import Path
 
-df.to_hdf(
-    "/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFY2/CollectedData_EmadM.h5",
-    key="df_with_missing",
-    mode="w"
-)
+thing = Path("/Users/emadmuzaffar/PycharmProjects/RealtimePupilDiatlation/DLC/pupil-project-Emad-2026-11-06/labeled-data/HFYB00")
+
+print(thing.name)
